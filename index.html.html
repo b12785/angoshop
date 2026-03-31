@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>AngoShop</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      color: #22c55e;
+    }
+
+    input {
+      margin: 5px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #22c55e;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    #produtos {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1e293b;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      width: 150px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🛒 AngoShop</h1>
+
+  <h3>Publicar Produto</h3>
+
+  <input type="text" id="nome" placeholder="Nome do produto">
+  <input type="number" id="preco" placeholder="Preço">
+  <input type="text" id="imagem" placeholder="Link da imagem">
+
+  <br><br>
+  <button onclick="publicar()">Publicar</button>
+
+  <div id="produtos"></div>
+
+  <script>
+    function publicar() {
+      let nome = document.getElementById("nome").value;
+      let preco = document.getElementById("preco").value;
+      let imagem = document.getElementById("imagem").value;
+
+      if(nome === "" || preco === "" || imagem === "") {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      let produto = `
+        <div class="card">
+          <h4>${nome}</h4>
+          <img src="${imagem}">
+          <p>${preco} Kz</p>
+        </div>
+      `;
+
+      document.getElementById("produtos").innerHTML += produto;
+
+      // limpar campos
+      document.getElementById("nome").value = "";
+      document.getElementById("preco").value = "";
+      document.getElementById("imagem").value = "";
+    }
+  </script>
+
+</body>
+</html>
